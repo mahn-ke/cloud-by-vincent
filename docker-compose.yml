@@ -50,6 +50,7 @@ services:
       - MYSQL_DATABASE=${POSTGRES_DB}
       - MYSQL_USER=${POSTGRES_USER}
       - TZ=Europe/Berlin
+    restart: unless-stopped
 
   cron:
     image: ghcr.io/mahn-ke/cloud-by-vincent:latest
