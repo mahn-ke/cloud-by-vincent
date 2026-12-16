@@ -32,7 +32,10 @@ services:
       - database
       - redis
     depends_on:
-      - redis
+      redis:
+        condition: service_started
+      database:
+        condition: service_healthy
 
   redis:
     image: redis:8.12.2-alpine
@@ -50,6 +53,13 @@ services:
       - MYSQL_DATABASE=${POSTGRES_DB}
       - MYSQL_USER=${POSTGRES_USER}
       - TZ=Europe/Berlin
+    healthcheck:
+      # Exits 0 as soon as the server answers, even without credentials.
+      test: ["CMD-SHELL", "mariadb-admin ping -h 127.0.0.1 --protocol=tcp >/dev/null 2>&1"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
     restart: unless-stopped
 
   cron:
@@ -58,7 +68,7 @@ services:
       app:
         condition: service_healthy
       database:
-        condition: service_started
+        condition: service_healthy
     volumes:
       - nextcloud:/var/www/html
       - cloud_runtime:/var/lib/cloud
