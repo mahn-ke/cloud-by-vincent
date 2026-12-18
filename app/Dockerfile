@@ -4,7 +4,7 @@ FROM ${SHARELINKVIEWTRACKER_IMAGE} AS tracker
 
 FROM ${PAPERLESSFORWARDER_IMAGE} AS paperlessforwarder
 
-FROM nextcloud:35.0.4-apache
+FROM nextcloud:35.0.4-apache@sha256:96cdc543cdb9f211d6fbd68fc0fdc81e002fe796f053f20b4b36d8d89591be60
 COPY --from=tracker /sharelinkviewtracker /opt/nextcloud-apps/sharelinkviewtracker
 COPY --from=paperlessforwarder /paperlessforwarder /opt/nextcloud-apps/paperlessforwarder
 COPY --chmod=755 entrypoint.sh cron.sh healthcheck.sh /usr/local/bin/cloud/
