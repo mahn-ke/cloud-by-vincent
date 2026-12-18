@@ -1,7 +1,7 @@
 #nextcloud
 services:
   app:
-    image: ghcr.io/mahn-ke/cloud-by-vincent:latest
+    image: ghcr.io/mahn-ke/cloud-by-vincent:latest@sha256:78e2b24a1f8e8cf003b5ba228553c48e72f6286b10b15d758bbd0fb8f898e16e
     ports:
       - 2563:80
     volumes:
@@ -38,12 +38,12 @@ services:
         condition: service_healthy
 
   redis:
-    image: redis:8.12.2-alpine
+    image: redis:8.12.2-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
     restart: always
     command: redis-server
 
   database:
-    image: mariadb:12.3.4-noble
+    image: mariadb:12.3.4-noble@sha256:b34e1f2b9d369e43e98f3345357ad009bbbe05ccba97c83f1ee616b6f614d021
     command: --transaction-isolation=READ-COMMITTED --binlog-format=ROW
     volumes:
       - database:/var/lib/mysql
@@ -63,7 +63,7 @@ services:
     restart: unless-stopped
 
   cron:
-    image: ghcr.io/mahn-ke/cloud-by-vincent:latest
+    image: ghcr.io/mahn-ke/cloud-by-vincent:latest@sha256:78e2b24a1f8e8cf003b5ba228553c48e72f6286b10b15d758bbd0fb8f898e16e
     depends_on:
       app:
         condition: service_healthy
