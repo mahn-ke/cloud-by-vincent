@@ -1,7 +1,7 @@
 #nextcloud
 services:
   app:
-    image: ghcr.io/mahn-ke/cloud-by-vincent:latest@sha256:d67aa4d0da29b5012a2838d0418ab1486a8aad9fffc842a6cab0a61abb67b02e
+    image: ghcr.io/mahn-ke/cloud-by-vincent:latest@sha256:a71ad61b2d8debc820031a8f2788c9d62d776da6cb4a471d37ddd9e21771f2bd
     ports:
       - 2563:80
     volumes:
@@ -63,7 +63,7 @@ services:
     restart: unless-stopped
 
   cron:
-    image: ghcr.io/mahn-ke/cloud-by-vincent:latest@sha256:d67aa4d0da29b5012a2838d0418ab1486a8aad9fffc842a6cab0a61abb67b02e
+    image: ghcr.io/mahn-ke/cloud-by-vincent:latest@sha256:a71ad61b2d8debc820031a8f2788c9d62d776da6cb4a471d37ddd9e21771f2bd
     depends_on:
       app:
         condition: service_healthy
